@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1-create-dynamic-rules" author="dev-1">
+        <createTable tableName="dynamic_rules">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="product_name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="product_id" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="product_text" type="TEXT"><constraints nullable="false"/></column>
+        </createTable>
+
+        <createTable tableName="dynamic_rule_queries">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="rule_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_query_rule" references="dynamic_rules(id)"/>
+            </column>
+            <column name="query" type="VARCHAR(64)"><constraints nullable="false"/></column>
+            <column name="negate" type="BOOLEAN"><constraints nullable="false"/></column>
+            <column name="query_order" type="INT"><constraints nullable="false"/></column>
+        </createTable>
+
+        <createTable tableName="dynamic_rule_query_arguments">
+            <column name="query_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_argument_query" references="dynamic_rule_queries(id)"/>
+            </column>
+            <column name="arg_order" type="INT"><constraints nullable="false"/></column>
+            <column name="argument" type="VARCHAR(255)"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

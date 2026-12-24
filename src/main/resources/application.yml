@@ -1,9 +1,26 @@
 spring:
   datasource:
+    # основная БД
     url: "jdbc:h2:file:./src/main/resources/db/transaction;MODE=PostgreSQL;ACCESS_MODE_DATA=r;IFEXISTS=TRUE"
     username:
     password:
     driver-class-name: org.h2.Driver
+
+    # вторая БД (динамические правила), вложена в spring.datasource
+    rules:
+      url: jdbc:postgresql://localhost:5432/recommendation_rules
+      username: rules_user
+      password: 123
+      driver-class-name: org.postgresql.Driver
+
+  # Hibernate только проверяет схему, создаёт её Liquibase
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  # Liquibase запускается бином rulesLiquibase
+  liquibase:
+    enabled: false
 
   h2:
     console:
