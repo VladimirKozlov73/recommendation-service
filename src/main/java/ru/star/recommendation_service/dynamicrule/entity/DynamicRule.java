@@ -7,7 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OrderColumn;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -39,12 +39,15 @@ public class DynamicRule {
     private String productText;
 
     // Коллекция запросов, которые должны выполниться все вместе.
+    // Запросы сохраняются и удаляются вместе с правилом.
+    // Порядок задаёт поле queryOrder в DynamicRuleQuery (колонка query_order).
     @OneToMany(mappedBy = "rule", cascade = CascadeType.ALL, orphanRemoval = true)
-    @OrderColumn(name = "query_order")
+    @OrderBy("queryOrder ASC")
     private List<DynamicRuleQuery> queries = new ArrayList<>();
 
     public void addQuery(DynamicRuleQuery query) {
         query.setRule(this);
+        query.setQueryOrder(queries.size());
         queries.add(query);
     }
 }

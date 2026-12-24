@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-// Один запрос внутри динамического правила.
 @Entity
 @Table(name = "dynamic_rule_queries")
 @Getter
@@ -40,6 +39,7 @@ public class DynamicRuleQuery {
     private QueryType query;
 
     // Аргументы запроса хранятся отдельной таблицей с сохранением порядка.
+    // Порядок аргументов хранится в колонке arg_order.
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "dynamic_rule_query_arguments",
@@ -51,6 +51,10 @@ public class DynamicRuleQuery {
 
     @Column(nullable = false)
     private boolean negate;
+
+    // порядок запроса внутри правила, колонка query_order из Liquibase
+    @Column(name = "query_order", nullable = false)
+    private int queryOrder;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "rule_id", nullable = false)
