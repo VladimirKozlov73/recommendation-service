@@ -15,7 +15,12 @@ public class RecommendationRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    //используется новый метод подсчёта
     public boolean userHasProductOfType(UUID userId, String productType) {
+        return countTransactionsByProductType(userId, productType) > 0;
+    }
+
+    public int countTransactionsByProductType(UUID userId, String productType) {
         Integer count = jdbcTemplate.queryForObject(
                 """
                 SELECT COUNT(*)
@@ -29,7 +34,7 @@ public class RecommendationRepository {
                 productType
         );
 
-        return count != null && count > 0;
+        return count == null ? 0 : count;
     }
 
     public BigDecimal getDepositSum(UUID userId, String productType) {
@@ -40,7 +45,7 @@ public class RecommendationRepository {
         return getTransactionSum(userId, productType, "WITHDRAW");
     }
 
-    private BigDecimal getTransactionSum(UUID userId, String productType, String transactionType) {
+    public BigDecimal getTransactionSum(UUID userId, String productType, String transactionType) {
         BigDecimal sum = jdbcTemplate.queryForObject(
                 """
                 SELECT COALESCE(SUM(t.amount), 0)
